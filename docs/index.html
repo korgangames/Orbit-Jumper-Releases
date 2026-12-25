@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#050814" />
+  <title>Orbit Jumper — Official Android Releases | Korgan Games</title>
+  <meta name="description" content="Explore Your System of planets. Download the latest official Orbit Jumper Android APK by Korgan Games, view changelogs, and report feedback." />
+  <meta property="og:title" content="Orbit Jumper — Official Android Releases" />
+  <meta property="og:description" content="A 2D orbital physics endless jumper built with Godot 4.6 for Android. Download the latest official APK from Korgan Games." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://korgangames.github.io/Orbit-Jumper-Releases/" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050814;
+      --bg-elevated: #0b142c;
+      --card: rgba(14, 27, 56, 0.86);
+      --card-border: rgba(56, 189, 248, 0.22);
+      --card-border-strong: rgba(56, 189, 248, 0.45);
+      --text: #eef4ff;
+      --muted: #9eb4d4;
+      --cyan: #38bdf8;
+      --amber: #fcd34d;
+      --green: #3ddc84;
+      --green-dark: #062113;
+      --danger: #f87171;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-w: 1040px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 90% 18%, rgba(252, 211, 77, 0.08), transparent 60%),
+        radial-gradient(circle at 18% 72%, rgba(56, 189, 248, 0.07), transparent 45%),
+        radial-gradient(1.5px 1.5px at 12% 16%, rgba(226, 232, 240, 0.7), transparent 100%),
+        radial-gradient(1.5px 1.5px at 78% 12%, rgba(186, 230, 253, 0.75), transparent 100%),
+        radial-gradient(1px 1px at 42% 38%, rgba(253, 230, 138, 0.65), transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 64%, rgba(226, 232, 240, 0.55), transparent 100%),
+        radial-gradient(1px 1px at 26% 84%, rgba(186, 230, 253, 0.6), transparent 100%),
+        radial-gradient(1px 1px at 64% 88%, rgba(253, 230, 138, 0.5), transparent 100%);
+      background-attachment: fixed;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Top bar */
+    .topbar {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+      background: rgba(5, 8, 20, 0.72);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(2.75rem, 6vw, 5rem) 0 clamp(2.25rem, 4vw, 3.5rem);
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-icon-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.35);
+      animation: orbit-spin 28s linear infinite;
+    }
+
+    .hero-icon {
+      width: clamp(92px, 16vw, 124px);
+      height: clamp(92px, 16vw, 124px);
+      border-radius: 26px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 36px rgba(56, 189, 248, 0.24);
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes orbit-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--card-border-strong);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .tagline {
+      margin: 0.7rem auto 0;
+      max-width: 36rem;
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      margin-top: 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0.75rem 1.45rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--green-dark);
+      box-shadow: 0 10px 26px rgba(61, 220, 132, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #4ee894;
+      box-shadow: 0 12px 30px rgba(61, 220, 132, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--card-border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(20, 38, 76, 0.94);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #1c1503;
+      box-shadow: 0 10px 24px rgba(252, 211, 77, 0.2);
+    }
+
+    .btn-amber:hover {
+      background: #fde068;
+    }
+
+    .release-meta {
+      margin-top: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      min-height: 1.4em;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.25rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 1.35rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Releases */
+    .release-latest {
+      border-color: var(--card-border-strong);
+    }
+
+    .release-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .release-title {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .release-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .pill-amber {
+      background: rgba(252, 211, 77, 0.12);
+      color: var(--amber);
+      border-color: rgba(252, 211, 77, 0.32);
+    }
+
+    .pill-green {
+      background: rgba(61, 220, 132, 0.14);
+      color: var(--green);
+      border-color: rgba(61, 220, 132, 0.35);
+    }
+
+    .release-notes {
+      margin: 0.75rem 0 0;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(5, 8, 20, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #d8e5f8;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .past-releases {
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .past-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 20, 44, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .past-item-meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Feature grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.06rem;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .feature-accent {
+      display: inline-block;
+      margin-bottom: 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    /* FAQ / Install accordion */
+    .accordion {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--card-border-strong);
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1rem 1.15rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-body {
+      padding: 0 1.15rem 1.05rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .faq-body ol {
+      margin: 0.25rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .faq-body li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Support banner */
+    .support-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      border-color: rgba(252, 211, 77, 0.32);
+      background: linear-gradient(135deg, rgba(14, 27, 56, 0.92), rgba(32, 26, 12, 0.72));
+    }
+
+    .support-card h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.35rem;
+    }
+
+    .support-card p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 36rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2.5rem;
+      padding: 2rem 0 2.75rem;
+      border-top: 1px solid rgba(56, 189, 248, 0.14);
+      background: rgba(5, 8, 20, 0.78);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-icon-wrap::before { animation: none; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="icon.svg" alt="" width="32" height="32" />
+        <span>Orbit Jumper</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#releases">Releases</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install &amp; FAQ</a>
+        <a href="https://github.com/korgangames/Orbit-Jumper-Releases/issues">Issues</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-icon-wrap">
+          <img class="hero-icon" src="icon.svg" alt="Orbit Jumper logo" width="124" height="124" />
+        </div>
+        <div class="eyebrow">Korgan Games • Official Android Releases</div>
+        <h1>Orbit Jumper</h1>
+        <p class="tagline">Explore Your System of planets — a 2D orbital physics endless jumper crafted with Godot 4.6 for Android.</p>
+
+        <div class="hero-actions">
+          <a id="hero-download" class="btn btn-primary" href="https://github.com/korgangames/Orbit-Jumper-Releases/releases/latest/download/orbit_jumper.apk">
+            <span aria-hidden="true">↓</span>
+            <span>Download Android APK</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/korgangames/Orbit-Jumper-Releases/releases">All Releases</a>
+          <a class="btn btn-secondary" href="https://github.com/korgangames/Orbit-Jumper-Releases/issues">Report a Bug</a>
+        </div>
+
+        <p id="hero-meta" class="release-meta" aria-live="polite">Checking latest official release…</p>
+      </div>
+    </section>
+
+    <section id="releases">
+      <div class="container">
+        <div class="section-head">
+          <h2>Releases &amp; Downloads</h2>
+          <p>Always downloaded directly from the official Korgan Games GitHub Releases page.</p>
+        </div>
+
+        <div id="releases-container" class="card release-latest" aria-live="polite">
+          <p style="margin: 0; color: var(--muted);">Loading release information…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Features</h2>
+          <p>Fast, tactile orbital runs built around authentic gravity mechanics and mobile ergonomics.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card feature-card">
+            <span class="feature-accent">Physics</span>
+            <h3>Patched-Conics Orbital Engine</h3>
+            <p>Seamless Sphere of Influence (SOI) handoffs with Elliptical (default) and Circular orbit modes, snapshot trajectory prediction, and Origin Star gravity pull-in.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-accent">Controls</span>
+            <h3>3 Distinct Control Modes</h3>
+            <p>Switch between One-Tap oscillating aim, Burst + Steering Slider manual control, and Slingshot drag-and-release physics.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-accent">Ships &amp; Arsenal</span>
+            <h3>4 Ships, Abilities &amp; Shop</h3>
+            <p>Unlock Vanguard Scout, Orbital Hopper, Deep-Space Tanker, and KSP-V Explorer — each with unique active abilities, plus Coins, upgrades, trails, auto-laser, and 3× rockets.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-accent">Visuals</span>
+            <h3>Live Procedural GPU Planets</h3>
+            <p>Triplanar fBm rotating spheres across 5 texture modes, 8 color palettes, variable atmospheres, split back/front rings, and a GPU warped gravity mesh.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-accent">Localization</span>
+            <h3>7 Built-In Languages</h3>
+            <p>Play comfortably in English, Türkçe, Español, Português, Français, Deutsch, or Русский — switchable anytime from Settings.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-accent">Mobile UI</span>
+            <h3>Portrait &amp; Landscape Ready</h3>
+            <p>Responsive layout adapting seamlessly to device rotation, safe-area cutouts, and customizable UI scaling across phones and tablets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>Android Installation &amp; FAQ</h2>
+          <p>Quick answers for installing, updating, and verifying official Orbit Jumper builds.</p>
+        </div>
+
+        <div class="accordion">
+          <details class="faq-item" open>
+            <summary>How do I install Orbit Jumper on Android?</summary>
+            <div class="faq-body">
+              <ol>
+                <li>Tap <strong>Download Android APK</strong> above on your Android phone or tablet.</li>
+                <li>Open the downloaded <code>orbit_jumper.apk</code> file from your notifications or Downloads folder.</li>
+                <li>If prompted, enable <strong>Install unknown apps</strong> for your browser or file manager.</li>
+                <li>Tap <strong>Install</strong> and launch <strong>Orbit Jumper</strong>.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does Android warn about installing outside Google Play?</summary>
+            <div class="faq-body">
+              <p>Android displays a standard warning for any app installed via direct APK download rather than Google Play. Always verify you are downloading from <code>korgangames/Orbit-Jumper-Releases</code> on GitHub.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where do I report bugs or suggest improvements?</summary>
+            <div class="faq-body">
+              <p>Open a report on <a href="https://github.com/korgangames/Orbit-Jumper-Releases/issues">GitHub Issues</a> with your APK version, device model, Android version, and orientation. For security issues, email <a href="mailto:korgangames@gmail.com">korgangames@gmail.com</a> privately.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Orbit Jumper open source?</summary>
+            <div class="faq-body">
+              <p>No — Orbit Jumper is proprietary software owned by Korgan Games (All Rights Reserved). The source code is private, while official compiled Android builds are distributed freely here. Orbit Jumper is built with the open-source <a href="https://godotengine.org/">Godot Engine</a> (MIT License).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="card support-card">
+          <div>
+            <h2>Support Korgan Games</h2>
+            <p>Enjoying Orbit Jumper? You can help support ongoing development, new planets, and future updates.</p>
+          </div>
+          <a class="btn btn-amber" href="https://buymeacoffee.com/korgangames">Buy Me a Coffee</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>© 2026 Korgan Games. All rights reserved.</strong><br />
+        <span>Built with <a href="https://godotengine.org/">Godot Engine</a> (MIT License). Contact: <a href="mailto:korgangames@gmail.com">korgangames@gmail.com</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/korgangames/Orbit-Jumper-Releases/blob/main/LICENSE">LICENSE</a>
+        <a href="https://github.com/korgangames/Orbit-Jumper-Releases/blob/main/NOTICE">NOTICE</a>
+        <a href="https://github.com/korgangames/Orbit-Jumper-Releases/blob/main/THIRD_PARTY_LICENSES.md">THIRD_PARTY_LICENSES</a>
+        <a href="https://github.com/korgangames/Orbit-Jumper-Releases/blob/main/SECURITY.md">SECURITY</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const REPO = "korgangames/Orbit-Jumper-Releases";
+      const API_URL = "https://api.github.com/repos/" + REPO + "/releases?per_page=5";
+      const RELEASES_PAGE = "https://github.com/" + REPO + "/releases";
+      const FALLBACK_APK = "https://github.com/" + REPO + "/releases/latest/download/orbit_jumper.apk";
+
+      const heroMeta = document.getElementById("hero-meta");
+      const heroDownload = document.getElementById("hero-download");
+      const container = document.getElementById("releases-container");
+
+      function safeHttpsUrl(url, fallback) {
+        try {
+          const parsed = new URL(String(url || ""));
+          if (parsed.protocol === "https:") return parsed.href;
+        } catch (_) {}
+        return fallback;
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function formatSize(bytes) {
+        if (!bytes || bytes <= 0) return "";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function pickApkAsset(release) {
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+        return assets.find(function (a) {
+          return a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk");
+        }) || null;
+      }
+
+      function renderFallback(message) {
+        heroMeta.textContent = message;
+        container.replaceChildren();
+        const title = el("h3", "release-title", "Official Android Releases");
+        const desc = el("p", null, message);
+        desc.style.color = "var(--muted)";
+        desc.style.margin = "0.5rem 0 1rem";
+        const btn = el("a", "btn btn-secondary", "View GitHub Releases");
+        btn.href = RELEASES_PAGE;
+        container.append(title, desc, btn);
+      }
+
+      function renderReleases(releases) {
+        if (!Array.isArray(releases) || releases.length === 0) {
+          renderFallback("No public APK release has been published yet. Check back soon on GitHub Releases.");
+          return;
+        }
+
+        const latest = releases[0];
+        const apk = pickApkAsset(latest);
+        const tag = latest.tag_name || "Latest";
+        const dateStr = formatDate(latest.published_at || latest.created_at);
+        const sizeStr = apk ? formatSize(apk.size) : "";
+        const downloadUrl = apk ? safeHttpsUrl(apk.browser_download_url, FALLBACK_APK) : safeHttpsUrl(latest.html_url, RELEASES_PAGE);
+
+        heroDownload.href = downloadUrl;
+        const metaParts = ["Latest: " + tag];
+        if (dateStr) metaParts.push(dateStr);
+        if (sizeStr) metaParts.push(sizeStr);
+        heroMeta.textContent = metaParts.join("  •  ");
+
+        container.replaceChildren();
+
+        const header = el("div", "release-header");
+        const titleBlock = el("div");
+        titleBlock.appendChild(el("h3", "release-title", latest.name || ("Orbit Jumper " + tag)));
+
+        const badges = el("div", "release-badges");
+        badges.appendChild(el("span", "pill pill-green", "Latest • " + tag));
+        if (dateStr) badges.appendChild(el("span", "pill", dateStr));
+        if (sizeStr) badges.appendChild(el("span", "pill pill-amber", sizeStr));
+        titleBlock.appendChild(badges);
+
+        const dlBtn = el("a", "btn btn-primary", apk ? "Download " + apk.name : "Open Release");
+        dlBtn.href = downloadUrl;
+
+        header.append(titleBlock, dlBtn);
+        container.appendChild(header);
+
+        const notesText = (latest.body || "").trim();
+        if (notesText) {
+          container.appendChild(el("pre", "release-notes", notesText));
+        }
+
+        if (releases.length > 1) {
+          const pastWrap = el("div", "past-releases");
+          const pastLabel = el("strong", null, "Previous Releases");
+          pastLabel.style.fontSize = "0.92rem";
+          pastLabel.style.marginTop = "0.5rem";
+          pastWrap.appendChild(pastLabel);
+
+          releases.slice(1).forEach(function (rel) {
+            const relApk = pickApkAsset(rel);
+            const item = el("div", "past-item");
+            const left = el("div");
+            left.appendChild(el("div", null, rel.name || rel.tag_name || "Release"));
+            const info = [rel.tag_name, formatDate(rel.published_at || rel.created_at), relApk ? formatSize(relApk.size) : ""].filter(Boolean).join(" • ");
+            left.appendChild(el("div", "past-item-meta", info));
+
+            const link = el("a", "btn btn-secondary", relApk ? "Download APK" : "View");
+            link.style.minHeight = "40px";
+            link.style.padding = "0.45rem 1rem";
+            link.style.fontSize = "0.88rem";
+            link.href = relApk ? safeHttpsUrl(relApk.browser_download_url, RELEASES_PAGE) : safeHttpsUrl(rel.html_url, RELEASES_PAGE);
+
+            item.append(left, link);
+            pastWrap.appendChild(item);
+          });
+
+          container.appendChild(pastWrap);
+        }
+      }
+
+      fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(renderReleases)
+        .catch(function () {
+          renderFallback("Could not load live release metadata right now. You can still browse or download builds directly on GitHub Releases.");
+        });
+    })();
+  </script>
+</body>
+</html>

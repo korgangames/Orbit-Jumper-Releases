@@ -1,0 +1,28 @@
+Orbit Jumper — Official Releases
+Copyright (c) 2026 Korgan Games. All rights reserved.
+
+This repository hosts official compiled release builds (including Android APKs)
+and the public download page for Orbit Jumper. The underlying source code is
+maintained privately and remains the exclusive proprietary property of Korgan
+Games.
+
+TRADEMARK & BRAND NOTICE
+------------------------
+"Orbit Jumper", "Korgan Games", and the Android package identifier
+"com.korgangames.orbitjumper" are proprietary names, marks, and identifiers of
+Korgan Games. They may not be used, imitated, or displayed in connection with
+any third-party product, service, or derivative work without prior written
+permission from Korgan Games.
+
+LICENSING & THIRD-PARTY COMPONENTS
+----------------------------------
+- Proprietary license & end-user terms: see LICENSE
+- Third-party open-source notices (including Godot Engine MIT License):
+  see THIRD_PARTY_LICENSES.md
+- Security policy: see SECURITY.md
+
+CONTACT
+-------
+Email:    korgangames@gmail.com
+Releases: https://github.com/korgangames/Orbit-Jumper-Releases
+Website:  https://korgangames.github.io/Orbit-Jumper-Releases/

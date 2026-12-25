@@ -1,0 +1,77 @@
+Orbit Jumper — Proprietary Release & End-User License (All Rights Reserved)
+=============================================================================
+
+Copyright (c) 2026 Korgan Games. All rights reserved.
+
+Contact: korgangames@gmail.com
+Releases Repository: https://github.com/korgangames/Orbit-Jumper-Releases
+Official Page: https://korgangames.github.io/Orbit-Jumper-Releases/
+
+1. OWNERSHIP
+------------
+"Orbit Jumper", all official compiled builds and packages (including Android
+APK files), game mechanics, design, user interface layouts, visual and audio
+assets, documentation, web page design and content in this repository, and the
+names, logos, and branding "Orbit Jumper" and "Korgan Games" (collectively, the
+"Work") are the exclusive proprietary property of Korgan Games and are protected
+by applicable copyright, trademark, and intellectual property laws worldwide.
+
+The source code for Orbit Jumper is maintained privately and is not licensed
+or distributed through this repository.
+
+2. LIMITED PERSONAL-USE GRANT (OFFICIAL RELEASES ONLY)
+------------------------------------------------------
+Downloading an official, unmodified release APK directly from the official
+GitHub Releases page of https://github.com/korgangames/Orbit-Jumper-Releases
+grants you a limited, personal, non-exclusive, non-transferable, revocable
+license to install and play that unmodified build solely for your personal,
+non-commercial entertainment.
+
+3. ALL RIGHTS RESERVED — PROHIBITED USES
+----------------------------------------
+Except as expressly stated in Section 2 above or in a separate written
+agreement signed by Korgan Games, you may NOT:
+  (a) Copy, reproduce, mirror, re-host, or redistribute any APK or file from
+      this repository on third-party sites, app stores, or file-sharing services;
+  (b) Modify, patch, repackage, adapt, translate, or create derivative works
+      based upon the Work;
+  (c) Sell, rent, lease, lend, sublicense, or commercially exploit the Work in
+      any manner;
+  (d) Reverse engineer, decompile, disassemble, or extract assets or code from
+      compiled builds of the Work, except to the limited extent expressly
+      permitted by mandatory applicable law;
+  (e) Use any part of the Work or its assets to train, fine-tune, evaluate, or
+      compile datasets for artificial intelligence or machine learning models
+      without explicit written authorization;
+  (f) Use the names "Orbit Jumper", "Korgan Games", or the Android package
+      identifier "com.korgangames.orbitjumper" in any manner that implies
+      endorsement, affiliation, or origin from Korgan Games.
+
+4. THIRD-PARTY SOFTWARE
+-----------------------
+Compiled builds of Orbit Jumper include third-party open-source software,
+including the Godot Engine, which is licensed separately under the MIT License
+and its bundled third-party licenses. Nothing in this License restricts or
+overrides the rights or obligations granted by those third-party licenses. See
+THIRD_PARTY_LICENSES.md for full attribution and license texts.
+
+5. NO WARRANTY
+--------------
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, TITLE, AND NONINFRINGEMENT.
+
+6. LIMITATION OF LIABILITY
+--------------------------
+IN NO EVENT SHALL KORGAN GAMES, ITS OWNER, OR CONTRIBUTORS BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF OR
+INABILITY TO USE THE WORK, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+7. INQUIRIES & PERMISSIONS
+--------------------------
+For licensing requests, commercial inquiries, permissions, or legal
+correspondence, please contact: korgangames@gmail.com
