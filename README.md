@@ -5,6 +5,9 @@
   <p>A 2D orbital physics endless jumper built with <strong>Godot 4.6</strong> for Android (Portrait &amp; Landscape).</p>
 
   <p>
+    <a href="https://korgangames.neocities.org/">
+      <img src="https://img.shields.io/badge/Play%20in%20Browser-korgangames.neocities.org-A78BFA?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="Play in Browser" />
+    </a>
     <a href="https://github.com/korgangames/Orbit-Jumper-Releases/releases/latest/download/orbit_jumper.apk">
       <img src="https://img.shields.io/badge/Download%20APK-Android-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Android APK" />
     </a>
@@ -22,10 +25,19 @@
 
 ## Quick Links
 
+- **Play in your browser (no install):** [korgangames.neocities.org](https://korgangames.neocities.org/) — works on desktop, Android, iPhone & iPad.
 - **Direct APK download (Latest):** [orbit_jumper.apk](https://github.com/korgangames/Orbit-Jumper-Releases/releases/latest/download/orbit_jumper.apk)
 - **All releases & changelogs:** [GitHub Releases](https://github.com/korgangames/Orbit-Jumper-Releases/releases)
 - **Official download page:** [korgangames.github.io/Orbit-Jumper-Releases](https://korgangames.github.io/Orbit-Jumper-Releases/)
 - **Report a bug / share feedback:** [GitHub Issues](https://github.com/korgangames/Orbit-Jumper-Releases/issues)
+
+## Play on the Web
+
+No download or installation is needed — play Orbit Jumper directly in your browser at **[korgangames.neocities.org](https://korgangames.neocities.org/)**.
+
+- Runs in modern browsers (Chrome, Edge, Firefox, and Safari — including Android, iPhone, and iPad).
+- Your progress, coins, unlocks, and home planet are saved locally in that browser.
+- On mobile browsers, tap once on the screen to enable sound.
 
 ## Install on Android
 
